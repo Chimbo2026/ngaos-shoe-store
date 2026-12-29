@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NGAO'S SHOE STORE — Ladies' Luxury Footwear Storefront Logic
+   NGAO'S SHOE STORE — Ladies' Luxury Footwear Storefront Logic (v2)
    ========================================================================== */
 
 const CURRENCIES = {
@@ -9,6 +9,12 @@ const CURRENCIES = {
   EUR: { symbol: '€', rate: 0.69, freeShippingThreshold: 210, shippingCost: 15 },
 };
 
+const SIZE_CONVERSION = {
+  EU: ['36', '37', '38', '39', '40', '41'],
+  UK: ['3', '4', '5', '6', '7', '8'],
+  US: ['6', '7', '8', '9', '10', '11'],
+};
+
 const PRODUCTS = [
   {
     id: 'toteme-sculpted-boot',
@@ -16,11 +22,17 @@ const PRODUCTS = [
     name: 'Sculpted Patent Heel Ankle Boot',
     colorway: 'Obsidian Gloss Patent',
     category: 'boots',
+    heelGroup: 'mid',
+    heelLabel: '75mm Heel',
+    colorGroup: 'black',
+    swatches: ['#111111', '#5c1624'],
     priceSGD: 890,
     compareAtSGD: null,
     badge: 'NEW IN',
     isNew: true,
     image: 'images/ladies-hero-boots.jpg',
+    hoverImage: 'images/ladies-heels-1.jpg',
+    gallery: ['images/ladies-hero-boots.jpg', 'images/ladies-heels-1.jpg', 'images/ladies-boots-3.jpg'],
     sizes: ['36', '37', '38', '39', '40', '41'],
     description:
       'Cut in Stockholm and crafted in Italy from high-gloss patent calfskin. Features an elongated architectural toe, concealed side zip, and a poised 75mm sculptural heel.',
@@ -37,11 +49,17 @@ const PRODUCTS = [
     name: 'Uma Glazed Mary Jane Ballet Flat',
     colorway: 'Deep Oxblood / Silver',
     category: 'flats',
+    heelGroup: 'flat',
+    heelLabel: '10mm Flat',
+    colorGroup: 'oxblood',
+    swatches: ['#5c1624', '#111111'],
     priceSGD: 485,
     compareAtSGD: null,
     badge: 'EXCLUSIVE',
     isNew: true,
     image: 'images/ladies-editorial-flats.jpg',
+    hoverImage: 'images/editorial-loafers.jpg',
+    gallery: ['images/ladies-editorial-flats.jpg', 'images/editorial-loafers.jpg', 'images/ladies-hero-boots.jpg'],
     sizes: ['36', '37', '38', '39', '40', '41'],
     description:
       'Berlin minimalism meets heritage Italian shoemaking. Supple oxblood nappa leather wraps a sleek square toe, finished with a delicate instep strap and signature red heel stitch.',
@@ -58,11 +76,17 @@ const PRODUCTS = [
     name: 'Becca Square-Toe Lace-Up Boot',
     colorway: 'Warm Ecru Calfskin',
     category: 'boots',
+    heelGroup: 'mid',
+    heelLabel: '65mm Block',
+    colorGroup: 'ecru',
+    swatches: ['#e5ddd3', '#111111'],
     priceSGD: 720,
     compareAtSGD: null,
     badge: 'NEW IN',
     isNew: true,
     image: 'images/ladies-boots-3.jpg',
+    hoverImage: 'images/ladies-hero-boots.jpg',
+    gallery: ['images/ladies-boots-3.jpg', 'images/ladies-hero-boots.jpg', 'images/shoe-3.jpg'],
     sizes: ['36', '37', '38', '39', '40', '41'],
     description:
       'A crisp neutral boot shaped with a chiselled square toe and tonal cotton laces. Anchored on a stable flared block heel with an inner silver zip for effortless dressing.',
@@ -79,11 +103,17 @@ const PRODUCTS = [
     name: 'Eve Pointed-Toe Patent Stiletto',
     colorway: 'Noir High-Shine Patent',
     category: 'heels',
+    heelGroup: 'high',
+    heelLabel: '95mm Stiletto',
+    colorGroup: 'black',
+    swatches: ['#111111'],
     priceSGD: 1150,
     compareAtSGD: null,
     badge: 'LOW STOCK',
     isNew: true,
     image: 'images/ladies-heels-1.jpg',
+    hoverImage: 'images/ladies-pumps-2.jpg',
+    gallery: ['images/ladies-heels-1.jpg', 'images/ladies-pumps-2.jpg', 'images/ladies-hero-boots.jpg'],
     sizes: ['36', '37', '38', '39', '40', '41'],
     description:
       'Pure architectural restraint. Sculpted with a razor-sharp pointed toe and a slender 95mm stiletto heel that elevates tailored trousers and evening silhouettes alike.',
@@ -100,11 +130,17 @@ const PRODUCTS = [
     name: 'Sculpted Lug-Sole Penny Loafer',
     colorway: 'Jet Black Polished Calf',
     category: 'flats',
+    heelGroup: 'mid',
+    heelLabel: '35mm Lug',
+    colorGroup: 'black',
+    swatches: ['#111111', '#5c1624'],
     priceSGD: 940,
     compareAtSGD: null,
     badge: 'CRAFT',
     isNew: false,
     image: 'images/editorial-loafers.jpg',
+    hoverImage: 'images/ladies-editorial-flats.jpg',
+    gallery: ['images/editorial-loafers.jpg', 'images/ladies-editorial-flats.jpg', 'images/ladies-hero-boots.jpg'],
     sizes: ['36', '37', '38', '39', '40', '41'],
     description:
       'A modern womenswear staple balancing classic hand-sewn penny keeper detailing with a bold, lightweight rubberized commando sole.',
@@ -121,11 +157,17 @@ const PRODUCTS = [
     name: 'BB D’Orsay Suede Stiletto Pump',
     colorway: 'Midnight Black Suede',
     category: 'heels',
+    heelGroup: 'high',
+    heelLabel: '90mm Stiletto',
+    colorGroup: 'black',
+    swatches: ['#111111', '#1565c0'],
     priceSGD: 840,
     compareAtSGD: 1050,
     badge: 'SALE',
     isNew: false,
     image: 'images/ladies-pumps-2.jpg',
+    hoverImage: 'images/ladies-heels-1.jpg',
+    gallery: ['images/ladies-pumps-2.jpg', 'images/ladies-heels-1.jpg', 'images/ladies-heels-4.jpg'],
     sizes: ['36', '37', '38', '39', '40', '41'],
     description:
       'An iconic low-cut D’Orsay silhouette crafted from velvety black goat suede. Engineered for poise and balance with a sculpted 90mm heel.',
@@ -142,11 +184,17 @@ const PRODUCTS = [
     name: 'Lurum Botanical Silk Satin Pump',
     colorway: 'Cobalt / Rose Silk Print',
     category: 'heels',
+    heelGroup: 'high',
+    heelLabel: '95mm Stiletto',
+    colorGroup: 'cobalt',
+    swatches: ['#1565c0', '#111111'],
     priceSGD: 795,
     compareAtSGD: 990,
     badge: 'SALE',
     isNew: false,
     image: 'images/ladies-heels-4.jpg',
+    hoverImage: 'images/ladies-pumps-2.jpg',
+    gallery: ['images/ladies-heels-4.jpg', 'images/ladies-pumps-2.jpg', 'images/ladies-heels-1.jpg'],
     sizes: ['36', '37', '38', '39', '40', '41'],
     description:
       'Luminous silk-blend satin printed with a painterly botanical motif. Finished with a razor-pointed toe and slender evening heel.',
@@ -163,11 +211,17 @@ const PRODUCTS = [
     name: 'Women’s Original Achilles Low Gum',
     colorway: 'Chalk White / Natural Gum',
     category: 'sneakers',
+    heelGroup: 'flat',
+    heelLabel: '20mm Sole',
+    colorGroup: 'white',
+    swatches: ['#ffffff', '#e5ddd3'],
     priceSGD: 515,
     compareAtSGD: 595,
     badge: 'SALE',
     isNew: false,
     image: 'images/shoe-3.jpg',
+    hoverImage: 'images/ladies-boots-3.jpg',
+    gallery: ['images/shoe-3.jpg', 'images/ladies-boots-3.jpg', 'images/editorial-loafers.jpg'],
     sizes: ['36', '37', '38', '39', '40', '41'],
     description:
       'Minimalist off-duty luxury cut on a sleeker women’s last. Crafted in Italy from supple tumbled white calfskin over a natural gum Margom cupsole.',
@@ -183,7 +237,7 @@ const PRODUCTS = [
 const LAUNCHES = [
   {
     id: 'launch-toteme-01',
-    brand: 'NGAO\'S x TOTEME',
+    brand: "NGAO'S x TOTEME",
     name: 'Obsidian Patent Architectural Boot',
     priceSGD: 920,
     image: 'images/ladies-hero-boots.jpg',
@@ -204,6 +258,14 @@ const LAUNCHES = [
     priceSGD: 750,
     image: 'images/ladies-boots-3.jpg',
     offsetHours: 66,
+  },
+  {
+    id: 'launch-manolo-04',
+    brand: 'MANOLO BLAHNIK',
+    name: 'Lurum Cobalt Silk Capsule Pump',
+    priceSGD: 990,
+    image: 'images/ladies-heels-4.jpg',
+    offsetHours: 84,
   },
 ];
 
@@ -227,23 +289,27 @@ function loadValidWishlist() {
   }
 }
 
-// Persistent Store State
+// Read initial URL filters for shareable links
+const initialParams = new URLSearchParams(window.location.search);
+
 const state = {
   currency: localStorage.getItem('ngao_currency') || 'SGD',
-  category: 'all',
-  brand: 'all',
-  sort: 'featured',
+  category: initialParams.get('category') || 'all',
+  heel: initialParams.get('heel') || 'all',
+  color: initialParams.get('color') || 'all',
+  brand: initialParams.get('brand') || 'all',
+  sort: initialParams.get('sort') || 'featured',
   bag: loadValidBag(),
   wishlist: loadValidWishlist(),
   enteredDraws: JSON.parse(localStorage.getItem('ngao_ladies_draws') || '{}'),
   promoApplied: false,
   activeSlide: 0,
   activeProductId: null,
-  selectedModalSize: '38',
+  sizeSystem: 'EU',
+  selectedSizeIdx: 2,
   activeLaunchId: null,
 };
 
-// Fixed launch target timestamps relative to load so countdowns tick smoothly
 const launchTargets = Object.fromEntries(
   LAUNCHES.map((l) => [l.id, Date.now() + l.offsetHours * 3600 * 1000 + 27 * 60 * 1000])
 );
@@ -263,6 +329,18 @@ function saveState() {
   localStorage.setItem('ngao_ladies_bag', JSON.stringify(state.bag));
   localStorage.setItem('ngao_ladies_wishlist', JSON.stringify(state.wishlist));
   localStorage.setItem('ngao_ladies_draws', JSON.stringify(state.enteredDraws));
+}
+
+function syncUrlParams() {
+  const params = new URLSearchParams();
+  if (state.category !== 'all') params.set('category', state.category);
+  if (state.heel !== 'all') params.set('heel', state.heel);
+  if (state.color !== 'all') params.set('color', state.color);
+  if (state.brand !== 'all') params.set('brand', state.brand);
+  if (state.sort !== 'featured') params.set('sort', state.sort);
+  const query = params.toString();
+  const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+  window.history.replaceState(null, '', nextUrl);
 }
 
 let toastTimer;
@@ -289,6 +367,14 @@ function getFilteredProducts() {
     list = list.filter((p) => p.category === state.category);
   }
 
+  if (state.heel !== 'all') {
+    list = list.filter((p) => p.heelGroup === state.heel);
+  }
+
+  if (state.color !== 'all') {
+    list = list.filter((p) => p.colorGroup === state.color);
+  }
+
   if (state.brand !== 'all') {
     list = list.filter((p) => p.brand === state.brand);
   }
@@ -305,6 +391,7 @@ function getFilteredProducts() {
 }
 
 function renderCatalog() {
+  syncUrlParams();
   const grid = document.getElementById('product-grid');
   const countEl = document.getElementById('result-count');
   const headingEl = document.getElementById('catalog-heading');
@@ -340,6 +427,8 @@ function renderCatalog() {
     `;
     document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
       state.category = 'all';
+      state.heel = 'all';
+      state.color = 'all';
       state.brand = 'all';
       syncFilterControls();
       renderCatalog();
@@ -377,13 +466,23 @@ function renderCatalog() {
               width="500"
               height="500"
             >
+            <img
+              src="${product.hoverImage}"
+              alt=""
+              aria-hidden="true"
+              class="product-card__img product-card__img--hover"
+              loading="lazy"
+              width="500"
+              height="500"
+            >
+            <span class="heel-spec-pill">${product.heelLabel}</span>
             <div class="quick-sizes" aria-label="Quick add size">
               <span class="quick-sizes__label">QUICK ADD (EU)</span>
               <div class="quick-sizes__row">
                 ${product.sizes
                   .map(
                     (sz) =>
-                      `<button type="button" class="quick-size-btn" data-quick-add="${product.id}" data-size="${sz}">${sz}</button>`
+                      `<button type="button" class="quick-size-btn" data-quick-add="${product.id}" data-size="EU ${sz}">${sz}</button>`
                   )
                   .join('')}
               </div>
@@ -391,7 +490,12 @@ function renderCatalog() {
           </div>
 
           <div class="product-card__body" data-open-product="${product.id}">
-            <span class="product-card__brand">${product.brand}</span>
+            <div class="product-card__top-row">
+              <span class="product-card__brand">${product.brand}</span>
+              <span class="card-swatches" aria-hidden="true">
+                ${product.swatches.map((hex) => `<span class="swatch-dot" style="background:${hex}"></span>`).join('')}
+              </span>
+            </div>
             <h3 class="product-card__name">${product.name}</h3>
             <span class="product-card__color">${product.colorway}</span>
             <div class="product-card__price">
@@ -492,6 +596,12 @@ function syncFilterControls() {
     pill.classList.toggle('is-active', active);
     pill.setAttribute('aria-selected', String(active));
   });
+  document.querySelectorAll('#heel-filter-pills .subfilter-pill').forEach((pill) => {
+    pill.classList.toggle('is-active', pill.dataset.heel === state.heel);
+  });
+  document.querySelectorAll('#color-filter-pills .subfilter-pill').forEach((pill) => {
+    pill.classList.toggle('is-active', pill.dataset.color === state.color);
+  });
   document.getElementById('brand-filter').value = state.brand;
   document.getElementById('sort-select').value = state.sort;
 }
@@ -500,19 +610,19 @@ function syncFilterControls() {
    Shopping Bag & Wishlist
    ========================================================================== */
 
-function addToBag(productId, size) {
+function addToBag(productId, sizeLabel) {
   const product = PRODUCTS.find((p) => p.id === productId);
   if (!product) return;
 
-  const existing = state.bag.find((item) => item.id === productId && item.size === size);
+  const existing = state.bag.find((item) => item.id === productId && item.size === sizeLabel);
   if (existing) {
     existing.qty += 1;
   } else {
-    state.bag.push({ id: productId, size, qty: 1 });
+    state.bag.push({ id: productId, size: sizeLabel, qty: 1 });
   }
   saveState();
   renderBag();
-  showToast(`Added ${product.brand} (EU ${size}) to bag`);
+  showToast(`Added ${product.brand} (${sizeLabel}) to bag`);
 }
 
 function renderBag() {
@@ -566,7 +676,7 @@ function renderBag() {
               <div>
                 <div class="bag-item__brand">${prod.brand}</div>
                 <div class="bag-item__name">${prod.name}</div>
-                <div class="bag-item__meta">Size: EU ${item.size} &middot; ${prod.colorway}</div>
+                <div class="bag-item__meta">Size: ${item.size} &middot; ${prod.colorway}</div>
               </div>
               <button type="button" class="bag-item__remove" data-remove-bag="${item.id}|${item.size}">Remove</button>
             </div>
@@ -652,7 +762,7 @@ function renderWishlist() {
 }
 
 /* ==========================================================================
-   Modals: Product Quick View, Raffle Entry, Search, Checkout
+   Modals: Upgraded Product Quick View, Raffle Entry, Search, Checkout
    ========================================================================== */
 
 function updateModalWishlistButton(productId) {
@@ -661,11 +771,29 @@ function updateModalWishlistButton(productId) {
   btn.textContent = saved ? 'SAVED IN WISHLIST ✓' : 'SAVE TO WISHLIST';
 }
 
+function renderModalSizes() {
+  const sizes = SIZE_CONVERSION[state.sizeSystem] || SIZE_CONVERSION.EU;
+  const sizeGrid = document.getElementById('modal-size-grid');
+  sizeGrid.innerHTML = sizes
+    .map(
+      (val, idx) =>
+        `<button type="button" class="size-option-btn ${idx === state.selectedSizeIdx ? 'is-selected' : ''}" data-modal-size-idx="${idx}">${state.sizeSystem} ${val}</button>`
+    )
+    .join('');
+
+  document.querySelectorAll('.size-sys-btn').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.sizeSys === state.sizeSystem);
+  });
+
+  const activeLabel = `${state.sizeSystem} ${sizes[state.selectedSizeIdx]}`;
+  document.getElementById('modal-add-to-bag').textContent = `ADD TO BAG — ${activeLabel}`;
+}
+
 function openProductModal(productId) {
   const product = PRODUCTS.find((p) => p.id === productId);
   if (!product) return;
   state.activeProductId = productId;
-  state.selectedModalSize = product.sizes[2] || product.sizes[0];
+  state.selectedSizeIdx = 2;
 
   const img = document.getElementById('modal-product-img');
   img.src = product.image;
@@ -680,9 +808,23 @@ function openProductModal(productId) {
     badge.hidden = true;
   }
 
+  document.getElementById('modal-heel-badge').textContent = product.heelLabel;
+
+  // Multi-angle thumbnail switcher
+  const thumbs = document.getElementById('modal-thumbs');
+  thumbs.innerHTML = product.gallery
+    .map(
+      (src, idx) => `
+      <button type="button" class="modal-thumb-btn ${idx === 0 ? 'is-active' : ''}" data-modal-thumb="${src}" aria-label="View angle ${idx + 1}">
+        <img src="${src}" alt="" width="120" height="120">
+      </button>
+    `
+    )
+    .join('');
+
   document.getElementById('modal-product-brand').textContent = product.brand;
   document.getElementById('modal-product-title').textContent = product.name;
-  document.getElementById('modal-product-colorway').textContent = product.colorway;
+  document.getElementById('modal-product-colorway').textContent = `${product.colorway} · ${product.heelLabel}`;
   document.getElementById('modal-product-desc').textContent = product.description;
 
   const isSale = product.compareAtSGD !== null;
@@ -691,22 +833,32 @@ function openProductModal(productId) {
     ${isSale ? `<span class="price-compare">${formatPrice(product.compareAtSGD)}</span>` : ''}
   `;
 
-  const sizeGrid = document.getElementById('modal-size-grid');
-  sizeGrid.innerHTML = product.sizes
-    .map(
-      (sz) =>
-        `<button type="button" class="size-option-btn ${sz === state.selectedModalSize ? 'is-selected' : ''}" data-modal-size="${sz}">EU ${sz}</button>`
-    )
-    .join('');
+  renderModalSizes();
 
   document.getElementById('modal-product-specs').innerHTML = product.specs
     .map((spec) => `<li>${spec}</li>`)
     .join('');
 
+  // Related silhouettes ("You May Also Like")
+  const related = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 3);
+  document.getElementById('modal-related-grid').innerHTML = related
+    .map(
+      (r) => `
+      <button type="button" class="related-card" data-open-product="${r.id}">
+        <img src="${r.image}" alt="${r.name}" width="120" height="120">
+        <div class="related-card__brand">${r.brand}</div>
+        <div class="related-card__price">${formatPrice(r.priceSGD)}</div>
+      </button>
+    `
+    )
+    .join('');
+
   updateModalWishlistButton(productId);
   document.getElementById('wishlist-drawer').close();
   document.getElementById('search-modal').close();
-  document.getElementById('product-modal').showModal();
+  const modal = document.getElementById('product-modal');
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
 }
 
 function openRaffleModal(launchId) {
@@ -743,7 +895,8 @@ function renderSearchResults(query) {
           p.brand.toLowerCase().includes(q) ||
           p.name.toLowerCase().includes(q) ||
           p.colorway.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q)
+          p.category.toLowerCase().includes(q) ||
+          p.heelLabel.toLowerCase().includes(q)
       )
     : PRODUCTS.slice(0, 4);
 
@@ -760,7 +913,7 @@ function renderSearchResults(query) {
         <div>
           <div class="product-card__brand">${p.brand}</div>
           <div style="font-size:13.5px;">${p.name}</div>
-          <div style="font-size:12px; color:var(--ink-muted);">${p.colorway}</div>
+          <div style="font-size:12px; color:var(--ink-muted);">${p.colorway} &middot; ${p.heelLabel}</div>
         </div>
         <strong>${formatPrice(p.priceSGD)}</strong>
       </button>
@@ -783,7 +936,7 @@ function openCheckoutModal() {
     state.bag
       .map((item) => {
         const p = PRODUCTS.find((x) => x.id === item.id);
-        return `<div class="checkout-summary__line"><span>${item.qty} &times; ${p.brand} ${p.name} (EU ${item.size})</span><span>${formatPrice(p.priceSGD * item.qty)}</span></div>`;
+        return `<div class="checkout-summary__line"><span>${item.qty} &times; ${p.brand} ${p.name} (${item.size})</span><span>${formatPrice(p.priceSGD * item.qty)}</span></div>`;
       })
       .join('') +
     (state.promoApplied
@@ -880,6 +1033,7 @@ function init() {
   });
 
   renderBrandsDirectory();
+  syncFilterControls();
   renderCatalog();
   renderLaunches();
   renderBag();
@@ -947,6 +1101,22 @@ function init() {
       return;
     }
 
+    const heelPill = target.closest('[data-heel]');
+    if (heelPill) {
+      state.heel = heelPill.dataset.heel;
+      syncFilterControls();
+      renderCatalog();
+      return;
+    }
+
+    const colorPill = target.closest('[data-color]');
+    if (colorPill) {
+      state.color = colorPill.dataset.color;
+      syncFilterControls();
+      renderCatalog();
+      return;
+    }
+
     const catFilter = target.closest('[data-nav-filter], [data-hero-filter], [data-editorial-filter], [data-footer-cat], [data-mega-category], [data-mobile-cat]');
     if (catFilter) {
       const cat =
@@ -957,6 +1127,8 @@ function init() {
         catFilter.dataset.megaCategory ||
         catFilter.dataset.mobileCat;
       state.category = cat;
+      state.heel = 'all';
+      state.color = 'all';
       state.brand = 'all';
       syncFilterControls();
       renderCatalog();
@@ -975,6 +1147,8 @@ function init() {
       }
       state.brand = chosen;
       state.category = 'all';
+      state.heel = 'all';
+      state.color = 'all';
       syncFilterControls();
       renderCatalog();
       closeMega();
@@ -982,12 +1156,26 @@ function init() {
       return;
     }
 
-    const modalSizeBtn = target.closest('[data-modal-size]');
-    if (modalSizeBtn) {
-      state.selectedModalSize = modalSizeBtn.dataset.modalSize;
-      document.querySelectorAll('#modal-size-grid .size-option-btn').forEach((b) => {
-        b.classList.toggle('is-selected', b.dataset.modalSize === state.selectedModalSize);
+    const modalThumb = target.closest('[data-modal-thumb]');
+    if (modalThumb) {
+      document.getElementById('modal-product-img').src = modalThumb.dataset.modalThumb;
+      document.querySelectorAll('.modal-thumb-btn').forEach((b) => {
+        b.classList.toggle('is-active', b === modalThumb);
       });
+      return;
+    }
+
+    const sizeSysBtn = target.closest('[data-size-sys]');
+    if (sizeSysBtn) {
+      state.sizeSystem = sizeSysBtn.dataset.sizeSys;
+      renderModalSizes();
+      return;
+    }
+
+    const modalSizeBtn = target.closest('[data-modal-size-idx]');
+    if (modalSizeBtn) {
+      state.selectedSizeIdx = Number(modalSizeBtn.dataset.modalSizeIdx);
+      renderModalSizes();
       return;
     }
 
@@ -1081,7 +1269,9 @@ function init() {
   document.getElementById('product-modal-close').addEventListener('click', () => productModal.close());
   document.getElementById('modal-add-to-bag').addEventListener('click', () => {
     if (state.activeProductId) {
-      addToBag(state.activeProductId, state.selectedModalSize);
+      const sizes = SIZE_CONVERSION[state.sizeSystem] || SIZE_CONVERSION.EU;
+      const sizeLabel = `${state.sizeSystem} ${sizes[state.selectedSizeIdx]}`;
+      addToBag(state.activeProductId, sizeLabel);
       productModal.close();
       bagDrawer.showModal();
     }
