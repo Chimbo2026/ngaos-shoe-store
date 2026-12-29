@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NGAO'S SHOE STORE — Ladies' Luxury Heels, Boots, Flats &amp; Launches</title>
   <meta name="description" content="Ngao's Shoe Store — Curated ladies' luxury footwear: sculptural heels, leather ankle boots, Mary Jane ballet flats, loafers, and limited-edition Launches.">
+  <meta property="og:title" content="NGAO'S SHOE STORE — Ladies' Luxury Footwear">
+  <meta property="og:description" content="Architectural ankle boots, Italian calfskin stilettos, Mary Jane flats, and limited-edition Launches.">
+  <meta property="og:image" content="images/ladies-hero-boots.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='700' font-size='36'%3EN%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -246,6 +250,31 @@
           </div>
         </div>
 
+        <!-- V2 Secondary Filter Bar: Heel Height & Color Swatches -->
+        <div class="subfilter-bar" aria-label="Filter by heel height and color">
+          <div class="subfilter-group">
+            <span class="subfilter-label">HEEL HEIGHT</span>
+            <div class="subfilter-pills" id="heel-filter-pills">
+              <button type="button" class="subfilter-pill is-active" data-heel="all">ALL</button>
+              <button type="button" class="subfilter-pill" data-heel="flat">FLAT (0–25MM)</button>
+              <button type="button" class="subfilter-pill" data-heel="mid">MID / BLOCK (35–75MM)</button>
+              <button type="button" class="subfilter-pill" data-heel="high">STILETTO (85–100MM)</button>
+            </div>
+          </div>
+
+          <div class="subfilter-group">
+            <span class="subfilter-label">COLOR</span>
+            <div class="subfilter-pills" id="color-filter-pills">
+              <button type="button" class="subfilter-pill is-active" data-color="all">ALL</button>
+              <button type="button" class="subfilter-pill subfilter-pill--swatch" data-color="black"><span class="swatch-dot" style="background:#111111"></span>BLACK</button>
+              <button type="button" class="subfilter-pill subfilter-pill--swatch" data-color="oxblood"><span class="swatch-dot" style="background:#5c1624"></span>OXBLOOD</button>
+              <button type="button" class="subfilter-pill subfilter-pill--swatch" data-color="ecru"><span class="swatch-dot" style="background:#e5ddd3"></span>ECRU</button>
+              <button type="button" class="subfilter-pill subfilter-pill--swatch" data-color="white"><span class="swatch-dot" style="background:#ffffff"></span>WHITE</button>
+              <button type="button" class="subfilter-pill subfilter-pill--swatch" data-color="cobalt"><span class="swatch-dot" style="background:#1565c0"></span>COBALT</button>
+            </div>
+          </div>
+        </div>
+
         <div class="product-grid" id="product-grid" aria-live="polite">
           <!-- Populated dynamically by app.js -->
         </div>
@@ -384,8 +413,12 @@
     <div class="modal-surface product-modal__grid">
       <button type="button" class="modal-close-btn" id="product-modal-close" aria-label="Close product details">&times;</button>
       <div class="product-modal__media">
-        <img id="modal-product-img" src="" alt="" width="640" height="640">
-        <span class="product-badge" id="modal-product-badge" hidden></span>
+        <div class="product-modal__main-frame">
+          <img id="modal-product-img" src="" alt="" width="640" height="640">
+          <span class="product-badge" id="modal-product-badge" hidden></span>
+          <span class="heel-spec-pill heel-spec-pill--modal" id="modal-heel-badge"></span>
+        </div>
+        <div class="product-modal__thumbs" id="modal-thumbs" aria-label="Product angles"></div>
       </div>
       <div class="product-modal__info">
         <span class="product-modal__brand" id="modal-product-brand"></span>
@@ -394,12 +427,51 @@
         <div class="product-modal__price-row" id="modal-product-price"></div>
         <p class="product-modal__desc" id="modal-product-desc"></p>
 
-        <div class="size-selector-block">
-          <div class="size-selector-block__header">
-            <span class="size-label">SELECT WOMEN'S SIZE (EU)</span>
+        <!-- Fit Guidance Bar -->
+        <div class="fit-meter">
+          <div class="fit-meter__header">
+            <span class="size-label">FIT GUIDANCE</span>
             <span class="size-guide-note" id="modal-size-conversion">Fits true to Italian sizing</span>
           </div>
+          <div class="fit-meter__bars" aria-hidden="true">
+            <span></span>
+            <span class="is-active"></span>
+            <span></span>
+          </div>
+          <div class="fit-meter__labels">
+            <span>Runs Small</span>
+            <strong>True to Size</strong>
+            <span>Runs Large</span>
+          </div>
+        </div>
+
+        <div class="size-selector-block">
+          <div class="size-selector-block__header">
+            <span class="size-label">SELECT WOMEN'S SIZE</span>
+            <div class="size-system-toggle" role="group" aria-label="Size system">
+              <button type="button" class="size-sys-btn is-active" data-size-sys="EU">EU</button>
+              <button type="button" class="size-sys-btn" data-size-sys="UK">UK</button>
+              <button type="button" class="size-sys-btn" data-size-sys="US">US</button>
+            </div>
+          </div>
           <div class="size-grid" id="modal-size-grid"></div>
+
+          <details class="size-chart-details">
+            <summary>VIEW WOMEN'S EU / UK / US / CM SIZE CHART</summary>
+            <table class="size-chart-table">
+              <thead>
+                <tr><th>EU</th><th>UK</th><th>US</th><th>CM</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>36</td><td>3</td><td>6</td><td>23.0</td></tr>
+                <tr><td>37</td><td>4</td><td>7</td><td>23.7</td></tr>
+                <tr><td>38</td><td>5</td><td>8</td><td>24.3</td></tr>
+                <tr><td>39</td><td>6</td><td>9</td><td>25.0</td></tr>
+                <tr><td>40</td><td>7</td><td>10</td><td>25.7</td></tr>
+                <tr><td>41</td><td>8</td><td>11</td><td>26.3</td></tr>
+              </tbody>
+            </table>
+          </details>
         </div>
 
         <div class="product-modal__actions">
@@ -408,6 +480,11 @@
         </div>
 
         <ul class="product-specs" id="modal-product-specs"></ul>
+
+        <div class="related-block">
+          <span class="size-label">YOU MAY ALSO LIKE</span>
+          <div class="related-grid" id="modal-related-grid"></div>
+        </div>
       </div>
     </div>
   </dialog>
