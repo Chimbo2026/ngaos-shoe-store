@@ -4,24 +4,27 @@
    ========================================================================== */
 
 :root {
-  --bg-canvas: #ffffff;
-  --bg-studio: #f4f4f4;
-  --bg-subtle: #fafafa;
-  --bg-obsidian: #0d0d0d;
-  --bg-obsidian-card: #161616;
+  --bg-canvas: #faf6f0;
+  --bg-studio: #f2ebe1;
+  --bg-subtle: #f3ece2;
+  --bg-obsidian: #1d1410;
+  --bg-obsidian-card: #271c17;
 
-  --ink-primary: #000000;
-  --ink-secondary: #595959;
-  --ink-muted: #767676;
-  --ink-inverse: #ffffff;
-  --ink-inverse-muted: #a3a3a3;
+  --ink-primary: #231a14;
+  --ink-secondary: #5c4d43;
+  --ink-muted: #7c6c61;
+  --ink-inverse: #faf6f0;
+  --ink-inverse-muted: #c8b9ac;
 
-  --border-hairline: #e5e5e5;
-  --border-strong: #111111;
-  --border-dark: #2a2a2a;
+  --border-hairline: #e4d9cc;
+  --border-strong: #231a14;
+  --border-dark: #3b2c25;
 
-  --accent-sale: #b81d24;
-  --accent-live: #22c55e;
+  --accent-primary: #6e1e2b;
+  --accent-primary-hover: #561621;
+  --accent-gold: #b5925b;
+  --accent-sale: #a84a32;
+  --accent-live: #c9a66b;
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
@@ -127,24 +130,26 @@ ul {
 }
 
 .btn--primary {
-  background: var(--ink-primary);
+  background: var(--accent-primary);
   color: var(--ink-inverse);
-  border-color: var(--ink-primary);
+  border-color: var(--accent-primary);
 }
 
 .btn--primary:hover {
-  background: #262626;
-  border-color: #262626;
+  background: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
 }
 
 .btn--light {
-  background: var(--ink-inverse);
+  background: var(--bg-canvas);
   color: var(--ink-primary);
-  border-color: var(--ink-inverse);
+  border-color: var(--bg-canvas);
 }
 
 .btn--light:hover {
-  background: #e8e8e8;
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: var(--bg-obsidian);
 }
 
 .btn--outline {
@@ -154,21 +159,22 @@ ul {
 }
 
 .btn--outline:hover {
-  background: var(--ink-primary);
+  background: var(--accent-primary);
   color: var(--ink-inverse);
+  border-color: var(--accent-primary);
 }
 
 .btn--outline-light {
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(29, 20, 16, 0.35);
   color: var(--ink-inverse);
-  border-color: rgba(255, 255, 255, 0.75);
+  border-color: rgba(250, 246, 240, 0.78);
   backdrop-filter: blur(4px);
 }
 
 .btn--outline-light:hover {
-  background: var(--ink-inverse);
+  background: var(--bg-canvas);
   color: var(--ink-primary);
-  border-color: var(--ink-inverse);
+  border-color: var(--bg-canvas);
 }
 
 .btn--full {
@@ -180,7 +186,7 @@ ul {
    ========================================================================== */
 
 .utility-bar {
-  background: var(--ink-primary);
+  background: var(--bg-obsidian);
   color: var(--ink-inverse);
   font-size: 10.5px;
   letter-spacing: 0.1em;
@@ -264,7 +270,7 @@ ul {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(250, 246, 240, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-hairline);
 }
@@ -335,7 +341,7 @@ ul {
   right: 0;
   bottom: 0;
   height: 2px;
-  background: var(--ink-primary);
+  background: var(--accent-primary);
   transform: scaleX(0);
   transition: transform 200ms var(--ease-editorial);
 }
@@ -389,7 +395,7 @@ ul {
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
-  background: var(--ink-primary);
+  background: var(--accent-primary);
   color: var(--ink-inverse);
   font-size: 9px;
   font-weight: 700;
@@ -677,9 +683,9 @@ ul {
 }
 
 .category-pill.is-active {
-  background: var(--ink-primary);
+  background: var(--accent-primary);
   color: var(--ink-inverse);
-  border-color: var(--ink-primary);
+  border-color: var(--accent-primary);
 }
 
 .category-pill--sale {
@@ -829,7 +835,7 @@ ul {
   left: 0.75rem;
   bottom: 0.75rem;
   padding: 0.22rem 0.55rem;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(250, 246, 240, 0.94);
   color: var(--ink-primary);
   border: 1px solid var(--border-hairline);
   font-size: 9.5px;
@@ -918,8 +924,8 @@ ul {
 }
 
 .subfilter-pill.is-active {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
   color: var(--ink-inverse);
 }
 
@@ -954,19 +960,20 @@ ul {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(250, 246, 240, 0.88);
   color: var(--ink-primary);
   z-index: 3;
   transition: background-color 150ms ease, transform 150ms ease;
 }
 
 .wishlist-btn:hover {
-  background: #ffffff;
+  background: var(--bg-canvas);
   transform: scale(1.06);
 }
 
 .wishlist-btn.is-saved svg {
-  fill: var(--ink-primary);
+  fill: var(--accent-primary);
+  stroke: var(--accent-primary);
 }
 
 /* END.-style Hover Quick-Add Size Bar */
@@ -975,7 +982,7 @@ ul {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(250, 246, 240, 0.96);
   border-top: 1px solid var(--border-hairline);
   padding: 0.6rem 0.5rem;
   transform: translateY(102%);
@@ -1015,7 +1022,7 @@ ul {
 }
 
 .quick-size-btn:hover {
-  background: var(--ink-primary);
+  background: var(--accent-primary);
   color: var(--ink-inverse);
 }
 
@@ -1142,8 +1149,9 @@ ul {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: var(--accent-primary);
   padding-bottom: 3px;
-  border-bottom: 1.5px solid var(--ink-primary);
+  border-bottom: 1.5px solid var(--accent-primary);
   transition: opacity 150ms ease;
 }
 
@@ -1242,8 +1250,8 @@ ul {
   top: 0.75rem;
   left: 0.75rem;
   padding: 0.25rem 0.55rem;
-  background: #000000;
-  color: #ffffff;
+  background: var(--accent-primary);
+  color: var(--ink-inverse);
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -1357,7 +1365,7 @@ ul {
 }
 
 .brand-tile:hover {
-  background: var(--ink-primary);
+  background: var(--accent-primary);
   color: var(--ink-inverse);
 }
 
@@ -1616,7 +1624,7 @@ dialog::backdrop {
 }
 
 .fit-meter__bars span.is-active {
-  background: var(--ink-primary);
+  background: var(--accent-primary);
 }
 
 .fit-meter__labels {
@@ -1643,7 +1651,7 @@ dialog::backdrop {
 }
 
 .size-sys-btn.is-active {
-  background: var(--ink-primary);
+  background: var(--accent-primary);
   color: var(--ink-inverse);
 }
 
@@ -1809,9 +1817,9 @@ dialog::backdrop {
 }
 
 .size-option-btn.is-selected {
-  background: var(--ink-primary);
+  background: var(--accent-primary);
   color: var(--ink-inverse);
-  border-color: var(--ink-primary);
+  border-color: var(--accent-primary);
 }
 
 .product-modal__actions {
@@ -2067,7 +2075,7 @@ dialog::backdrop {
 
 .shipping-meter__fill {
   height: 100%;
-  background: var(--ink-primary);
+  background: var(--accent-primary);
   width: 0%;
   transition: width 300ms var(--ease-editorial);
 }
@@ -2247,14 +2255,14 @@ dialog::backdrop {
   right: 1.5rem;
   bottom: 1.5rem;
   z-index: 100;
-  background: var(--ink-primary);
+  background: var(--accent-primary);
   color: var(--ink-inverse);
   padding: 0.9rem 1.35rem;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 32px rgba(29, 20, 16, 0.28);
 }
 
 /* ==========================================================================
