@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGAO'S SHOE STORE — Ladies' Luxury Heels, Boots, Flats &amp; Launches</title>
+  <meta name="description" content="Ngao's Shoe Store — Curated ladies' luxury footwear: sculptural heels, leather ankle boots, Mary Jane ballet flats, loafers, and limited-edition Launches.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top Utility Announcement Bar -->
+  <div class="utility-bar" role="region" aria-label="Store announcements and currency">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__left">
+        <label class="currency-selector" aria-label="Select shipping region and currency">
+          <span class="utility-label">SHIP TO:</span>
+          <select id="currency-select" class="currency-select">
+            <option value="SGD" selected>SG / S$</option>
+            <option value="USD">US / $</option>
+            <option value="GBP">UK / £</option>
+            <option value="EUR">EU / €</option>
+          </select>
+        </label>
+      </div>
+      <div class="utility-bar__center">
+        <span id="shipping-promo-text">COMPLIMENTARY EXPRESS SHIPPING ON ORDERS OVER S$300 — USE CODE <strong>NGAO10</strong> FOR 10% OFF</span>
+      </div>
+      <div class="utility-bar__right">
+        <a href="#launches" class="utility-link">LAUNCHES</a>
+        <span class="utility-sep" aria-hidden="true">/</span>
+        <a href="#brands" class="utility-link">DESIGNERS</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Global Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-open" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="#top" class="brand-wordmark" id="brand-home" aria-label="Ngao's Shoe Store Home">
+          <span class="brand-wordmark__main">NGAO'S</span>
+          <span class="brand-wordmark__sub">LADIES' SHOE STORE</span>
+        </a>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="primary-nav__list">
+          <li><a href="#catalog" class="nav-link" data-nav-filter="all">NEW IN</a></li>
+          <li><a href="#launches" class="nav-link nav-link--accent">LAUNCHES</a></li>
+          <li class="nav-item--has-mega">
+            <button type="button" class="nav-link nav-link--trigger" id="footwear-mega-trigger" aria-expanded="false" aria-controls="footwear-mega-menu">
+              WOMEN'S SHOES
+            </button>
+            <!-- END.-style Mega Menu -->
+            <div class="mega-menu" id="footwear-mega-menu" hidden>
+              <div class="container mega-menu__grid">
+                <div class="mega-menu__col">
+                  <h2 class="mega-menu__heading">CATEGORIES</h2>
+                  <ul class="mega-menu__links">
+                    <li><button type="button" data-mega-category="all">View All Women's Shoes</button></li>
+                    <li><button type="button" data-mega-category="heels">Heels &amp; Pumps</button></li>
+                    <li><button type="button" data-mega-category="boots">Ankle Boots</button></li>
+                    <li><button type="button" data-mega-category="flats">Ballet Flats &amp; Loafers</button></li>
+                    <li><button type="button" data-mega-category="sneakers">Luxury Sneakers</button></li>
+                    <li><button type="button" data-mega-category="sale">Archive Sale</button></li>
+                  </ul>
+                </div>
+                <div class="mega-menu__col">
+                  <h2 class="mega-menu__heading">TOP DESIGNERS</h2>
+                  <ul class="mega-menu__links">
+                    <li><button type="button" data-mega-brand="The Row">The Row</button></li>
+                    <li><button type="button" data-mega-brand="Toteme">Toteme</button></li>
+                    <li><button type="button" data-mega-brand="Aeyde">Aeyde</button></li>
+                    <li><button type="button" data-mega-brand="Manolo Blahnik">Manolo Blahnik</button></li>
+                    <li><button type="button" data-mega-brand="By Far">By Far</button></li>
+                    <li><button type="button" data-mega-brand="Jil Sander">Jil Sander</button></li>
+                  </ul>
+                </div>
+                <div class="mega-menu__col">
+                  <h2 class="mega-menu__heading">CURATED EDITS</h2>
+                  <ul class="mega-menu__links">
+                    <li><button type="button" data-mega-category="heels">Evening &amp; Occasion</button></li>
+                    <li><button type="button" data-mega-category="flats">Modern Ballet &amp; Mary Janes</button></li>
+                    <li><button type="button" data-mega-category="boots">Sculptural Autumn Boots</button></li>
+                    <li><a href="#launches" class="mega-anchor-link">Upcoming Capsule Draws</a></li>
+                  </ul>
+                </div>
+                <div class="mega-menu__feature">
+                  <a href="#editorial" class="mega-feature-card">
+                    <img src="images/ladies-editorial-flats.jpg" alt="Modern Flats &amp; Mary Janes Lookbook" fetchpriority="low" width="320" height="240">
+                    <div class="mega-feature-card__meta">
+                      <span class="mega-feature-card__kicker">EDITORIAL</span>
+                      <span class="mega-feature-card__title">OXBLOOD MARY JANE EDIT</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li><a href="#brands" class="nav-link">DESIGNERS</a></li>
+          <li><a href="#editorial" class="nav-link">EDITORIAL</a></li>
+          <li><a href="#catalog" class="nav-link nav-link--sale" data-nav-filter="sale">SALE</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="icon-btn" id="search-open-btn" aria-label="Search women's shoes">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn icon-btn--badge" id="wishlist-open-btn" aria-label="Saved wishlist">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count" id="wishlist-count" hidden>0</span>
+        </button>
+        <button type="button" class="icon-btn icon-btn--bag" id="bag-open-btn" aria-label="Open shopping bag" aria-expanded="false" aria-controls="bag-drawer">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-label">BAG (<span id="bag-count">0</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Editorial Hero Carousel -->
+    <section class="hero" aria-label="Featured Women's Footwear Campaigns">
+      <div class="hero-slides" id="hero-slides">
+        <article class="hero-slide is-active" data-slide="0">
+          <img
+            src="images/ladies-hero-boots.jpg"
+            alt="Obsidian black patent leather architectural heeled ankle boots on basalt stone"
+            class="hero-slide__img"
+            fetchpriority="high"
+            width="1344"
+            height="756"
+          >
+          <div class="hero-slide__scrim hero-slide__scrim--dark"></div>
+          <div class="container hero-slide__content">
+            <span class="hero-kicker">NGAO'S WOMEN'S AUTUMN / WINTER '26</span>
+            <h1 class="hero-title">THE SCULPTURAL<br>SILHOUETTE EDIT</h1>
+            <p class="hero-subtitle">Architectural ankle boots, Italian calfskin stilettos, and hand-finished Mary Jane flats curated from the world's finest womenswear ateliers.</p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn btn--light" data-hero-filter="all">SHOP NEW ARRIVALS</a>
+              <a href="#launches" class="btn btn--outline-light">EXPLORE LAUNCHES</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="hero-slide" data-slide="1" aria-hidden="true">
+          <img
+            src="images/ladies-editorial-flats.jpg"
+            alt="Glossy oxblood burgundy calfskin Mary Jane ballet flats on gallery pedestal"
+            class="hero-slide__img"
+            fetchpriority="low"
+            loading="lazy"
+            width="1152"
+            height="864"
+          >
+          <div class="hero-slide__scrim"></div>
+          <div class="container hero-slide__content">
+            <span class="hero-kicker">ATELIER CRAFT — OXBLOOD CAPSULE</span>
+            <h2 class="hero-title">MODERN MARY JANES<br>&amp; BALLET FLATS</h2>
+            <p class="hero-subtitle">Supple glazed calfskin, delicate silver hardware, and effortless day-to-evening elegance crafted in Italy.</p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn btn--light" data-hero-filter="flats">SHOP FLATS &amp; LOAFERS</a>
+              <a href="#catalog" class="btn btn--outline-light" data-hero-filter="heels">SHOP HEELS</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="hero-controls">
+        <div class="container hero-controls__inner">
+          <div class="hero-dots" role="tablist" aria-label="Campaign slides">
+            <button type="button" class="hero-dot is-active" data-slide-to="0" role="tab" aria-selected="true" aria-label="Slide 1: The Sculptural Silhouette Edit"></button>
+            <button type="button" class="hero-dot" data-slide-to="1" role="tab" aria-selected="false" aria-label="Slide 2: Modern Mary Janes and Ballet Flats"></button>
+          </div>
+          <div class="hero-arrows">
+            <button type="button" class="hero-arrow" id="hero-prev" aria-label="Previous campaign">&#8592;</button>
+            <button type="button" class="hero-arrow" id="hero-next" aria-label="Next campaign">&#8594;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Navigation Strip -->
+    <section class="category-strip" aria-label="Women's Footwear Categories">
+      <div class="container category-strip__inner">
+        <div class="category-pills" id="category-pills" role="tablist" aria-label="Filter women's shoes by category">
+          <button type="button" class="category-pill is-active" data-category="all" role="tab" aria-selected="true">ALL WOMEN'S</button>
+          <button type="button" class="category-pill" data-category="heels" role="tab" aria-selected="false">HEELS &amp; PUMPS</button>
+          <button type="button" class="category-pill" data-category="boots" role="tab" aria-selected="false">ANKLE BOOTS</button>
+          <button type="button" class="category-pill" data-category="flats" role="tab" aria-selected="false">FLATS &amp; LOAFERS</button>
+          <button type="button" class="category-pill" data-category="sneakers" role="tab" aria-selected="false">LUXURY SNEAKERS</button>
+          <button type="button" class="category-pill category-pill--sale" data-category="sale" role="tab" aria-selected="false">ARCHIVE SALE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Ladies' Footwear Catalog -->
+    <section class="catalog-section" id="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__left">
+            <h2 class="section-title" id="catalog-heading">NEW IN: WOMEN'S SHOES</h2>
+            <span class="result-count" id="result-count">8 STYLES</span>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="active-filter-chip" id="active-brand-chip" hidden>
+              <span id="active-brand-label"></span>
+              <button type="button" id="clear-brand-filter" aria-label="Clear designer filter">&times;</button>
+            </div>
+            <label class="toolbar-select-wrap">
+              <span class="toolbar-label">DESIGNER</span>
+              <select id="brand-filter" class="toolbar-select">
+                <option value="all">All Designers</option>
+              </select>
+            </label>
+            <label class="toolbar-select-wrap">
+              <span class="toolbar-label">SORT BY</span>
+              <select id="sort-select" class="toolbar-select">
+                <option value="featured">Featured</option>
+                <option value="newest">Latest Arrivals</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Split Lookbook -->
+    <section class="editorial-section" id="editorial" aria-label="Editorial Features">
+      <div class="container">
+        <div class="editorial-grid">
+          <article class="editorial-card">
+            <div class="editorial-card__media">
+              <img src="images/ladies-heels-1.jpg" alt="Glossy black patent leather stiletto pumps editorial" loading="lazy" width="1000" height="667">
+            </div>
+            <div class="editorial-card__body">
+              <span class="editorial-card__kicker">CURATED EDIT / 01</span>
+              <h2 class="editorial-card__title">EVENING &amp; SCULPTURAL HEELS</h2>
+              <p class="editorial-card__desc">Razor-sharp pointed stilettos, velvet D'Orsay pumps, and botanical satin silhouettes designed for after-dark tailoring.</p>
+              <button type="button" class="editorial-link" data-editorial-filter="heels">SHOP HEELS &amp; PUMPS &#8594;</button>
+            </div>
+          </article>
+
+          <article class="editorial-card">
+            <div class="editorial-card__media">
+              <img src="images/ladies-editorial-flats.jpg" alt="Glossy oxblood burgundy Mary Jane ballet flats on gallery pedestal" loading="lazy" width="1152" height="864">
+            </div>
+            <div class="editorial-card__body">
+              <span class="editorial-card__kicker">CURATED EDIT / 02</span>
+              <h2 class="editorial-card__title">MODERN FLATS &amp; LOAFERS</h2>
+              <p class="editorial-card__desc">Glazed oxblood Mary Janes and lug-soled calfskin penny loafers that anchor every minimalist wardrobe from morning to midnight.</p>
+              <button type="button" class="editorial-link" data-editorial-filter="flats">SHOP FLATS &amp; LOAFERS &#8594;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NGAO'S LAUNCHES (Dark Architectural Capsule Release Section) -->
+    <section class="launches-section" id="launches" aria-labelledby="launches-heading">
+      <div class="container">
+        <div class="launches-header">
+          <div>
+            <span class="launches-kicker"><span class="live-dot" aria-hidden="true"></span> LIVE CAPSULE CALENDAR</span>
+            <h2 class="launches-title" id="launches-heading">NGAO'S LAUNCHES</h2>
+          </div>
+          <p class="launches-intro">Numbered women's atelier editions and exclusive colorways. Register for priority draw access before the countdown closes.</p>
+        </div>
+
+        <div class="launches-grid" id="launches-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Designers Directory -->
+    <section class="brands-section" id="brands" aria-labelledby="brands-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__left">
+            <h2 class="section-title" id="brands-heading">FEATURED WOMEN'S DESIGNERS</h2>
+          </div>
+          <span class="brands-hint">SELECT A HOUSE TO FILTER CATALOG</span>
+        </div>
+        <div class="brands-grid" id="brands-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-newsletter">
+        <div class="footer-newsletter__copy">
+          <h2 class="footer-newsletter__title">SIGN UP TO THE NGAO'S LIST</h2>
+          <p class="footer-newsletter__desc">Receive early access to Ngao's Launches, private archive sales, and seasonal women's footwear lookbooks.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input type="email" id="newsletter-email" name="email" placeholder="ENTER YOUR EMAIL ADDRESS" required autocomplete="email">
+          <button type="submit" class="btn btn--primary">SUBSCRIBE</button>
+          <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3 class="footer-col__title">NGAO'S SHOE STORE</h3>
+          <p class="footer-col__text">A dedicated destination for contemporary women's footwear — uniting Italian leather craft, sculptural evening heels, and minimalist daily staples. Shipping worldwide from Singapore.</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">CUSTOMER SERVICE</h3>
+          <ul>
+            <li><a href="#catalog">Shipping &amp; Express Delivery</a></li>
+            <li><a href="#catalog">Complimentary Size Exchanges</a></li>
+            <li><a href="#catalog">EU / UK / US Women's Size Guide</a></li>
+            <li><a href="#launches">Launches Draw FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">WOMEN'S FOOTWEAR</h3>
+          <ul>
+            <li><button type="button" class="footer-filter-btn" data-footer-cat="heels">Heels &amp; Pumps</button></li>
+            <li><button type="button" class="footer-filter-btn" data-footer-cat="boots">Ankle Boots</button></li>
+            <li><button type="button" class="footer-filter-btn" data-footer-cat="flats">Ballet Flats &amp; Loafers</button></li>
+            <li><button type="button" class="footer-filter-btn" data-footer-cat="sneakers">Luxury Sneakers</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">FLAGSHIP &amp; CONTACT</h3>
+          <ul>
+            <li>Orchard Road Gallery, Singapore</li>
+            <li>Mon – Sun: 11:00 – 21:00 SGT</li>
+            <li>concierge@ngaosshoestore.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 NGAO'S SHOE STORE. ALL RIGHTS RESERVED.</span>
+        <div class="footer-bottom__links">
+          <span>TERMS &amp; CONDITIONS</span>
+          <span>PRIVACY POLICY</span>
+          <span>AUTHENTICITY GUARANTEE</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- MODAL 1: Product Quick View / Detail Dialog -->
+  <dialog id="product-modal" class="modal-dialog product-modal" closedby="any" aria-labelledby="modal-product-title">
+    <div class="modal-surface product-modal__grid">
+      <button type="button" class="modal-close-btn" id="product-modal-close" aria-label="Close product details">&times;</button>
+      <div class="product-modal__media">
+        <img id="modal-product-img" src="" alt="" width="640" height="640">
+        <span class="product-badge" id="modal-product-badge" hidden></span>
+      </div>
+      <div class="product-modal__info">
+        <span class="product-modal__brand" id="modal-product-brand"></span>
+        <h1 class="product-modal__title" id="modal-product-title"></h1>
+        <p class="product-modal__colorway" id="modal-product-colorway"></p>
+        <div class="product-modal__price-row" id="modal-product-price"></div>
+        <p class="product-modal__desc" id="modal-product-desc"></p>
+
+        <div class="size-selector-block">
+          <div class="size-selector-block__header">
+            <span class="size-label">SELECT WOMEN'S SIZE (EU)</span>
+            <span class="size-guide-note" id="modal-size-conversion">Fits true to Italian sizing</span>
+          </div>
+          <div class="size-grid" id="modal-size-grid"></div>
+        </div>
+
+        <div class="product-modal__actions">
+          <button type="button" class="btn btn--primary btn--full" id="modal-add-to-bag">ADD TO BAG</button>
+          <button type="button" class="btn btn--outline btn--full" id="modal-wishlist-toggle">SAVE TO WISHLIST</button>
+        </div>
+
+        <ul class="product-specs" id="modal-product-specs"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: Launches Raffle Entry Dialog -->
+  <dialog id="raffle-modal" class="modal-dialog raffle-modal" closedby="any" aria-labelledby="raffle-modal-title">
+    <div class="modal-surface raffle-modal__inner">
+      <button type="button" class="modal-close-btn" id="raffle-modal-close" aria-label="Close draw entry">&times;</button>
+      <span class="raffle-modal__kicker">NGAO'S LAUNCHES — WOMEN'S CAPSULE DRAW</span>
+      <h1 class="raffle-modal__title" id="raffle-modal-title"></h1>
+      <p class="raffle-modal__price" id="raffle-modal-price"></p>
+
+      <form id="raffle-form" class="raffle-form">
+        <div class="form-field">
+          <label for="raffle-size">SELECT WOMEN'S EU SIZE</label>
+          <select id="raffle-size" required>
+            <option value="EU 36">EU 36 / UK 3 / US 6</option>
+            <option value="EU 37">EU 37 / UK 4 / US 7</option>
+            <option value="EU 38" selected>EU 38 / UK 5 / US 8</option>
+            <option value="EU 39">EU 39 / UK 6 / US 9</option>
+            <option value="EU 40">EU 40 / UK 7 / US 10</option>
+            <option value="EU 41">EU 41 / UK 8 / US 11</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="raffle-email">EMAIL ADDRESS</label>
+          <input type="email" id="raffle-email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">CONFIRM DRAW ENTRY</button>
+      </form>
+
+      <div id="raffle-confirmation" class="raffle-confirmation" hidden>
+        <span class="raffle-confirmation__badge">ENTRY CONFIRMED</span>
+        <p class="raffle-confirmation__text">Your draw ticket <strong id="raffle-ticket-id"></strong> has been registered. Winners are notified via email when the countdown closes.</p>
+        <button type="button" class="btn btn--outline btn--full" id="raffle-done-btn">RETURN TO LAUNCHES</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 3: Global Search Dialog -->
+  <dialog id="search-modal" class="modal-dialog search-modal" closedby="any" aria-labelledby="search-modal-title">
+    <div class="modal-surface search-modal__inner">
+      <div class="search-modal__header">
+        <h1 class="sr-only" id="search-modal-title">Search Ngao's Shoe Store</h1>
+        <input type="search" id="search-input" class="search-modal__input" placeholder="SEARCH DESIGNERS, HEELS, BOOTS OR FLATS..." autofocus>
+        <button type="button" class="modal-close-btn modal-close-btn--inline" id="search-modal-close" aria-label="Close search">&times;</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 4: Checkout Confirmation Dialog -->
+  <dialog id="checkout-modal" class="modal-dialog checkout-modal" closedby="any" aria-labelledby="checkout-modal-title">
+    <div class="modal-surface checkout-modal__inner">
+      <button type="button" class="modal-close-btn" id="checkout-modal-close" aria-label="Close checkout">&times;</button>
+      <span class="raffle-modal__kicker">NGAO'S EXPRESS CHECKOUT</span>
+      <h1 class="raffle-modal__title" id="checkout-modal-title">ORDER SUMMARY</h1>
+      <div id="checkout-summary" class="checkout-summary"></div>
+
+      <form id="checkout-form" class="raffle-form">
+        <div class="form-field">
+          <label for="checkout-name">FULL NAME</label>
+          <input type="text" id="checkout-name" placeholder="Claire Ngao" required autocomplete="name">
+        </div>
+        <div class="form-field">
+          <label for="checkout-email">EMAIL FOR RECEIPT &amp; TRACKING</label>
+          <input type="email" id="checkout-email" placeholder="claire@example.com" required autocomplete="email">
+        </div>
+        <div class="form-field">
+          <label for="checkout-address">SHIPPING ADDRESS</label>
+          <input type="text" id="checkout-address" placeholder="290 Orchard Road, Singapore 238859" required autocomplete="street-address">
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">PLACE ORDER</button>
+      </form>
+
+      <div id="checkout-success" class="raffle-confirmation" hidden>
+        <span class="raffle-confirmation__badge">ORDER CONFIRMED</span>
+        <p class="raffle-confirmation__text">Thank you for shopping at <strong>Ngao's Shoe Store</strong>. Order <strong id="order-ref"></strong> is being prepared for express dispatch.</p>
+        <button type="button" class="btn btn--primary btn--full" id="checkout-done-btn">CONTINUE SHOPPING</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DRAWER 1: Slide-Out Shopping Bag Drawer -->
+  <dialog id="bag-drawer" class="side-drawer side-drawer--right" closedby="any" aria-labelledby="bag-drawer-title">
+    <div class="side-drawer__sheet">
+      <div class="side-drawer__header">
+        <h1 class="side-drawer__title" id="bag-drawer-title">SHOPPING BAG (<span id="drawer-bag-count">0</span>)</h1>
+        <button type="button" class="modal-close-btn modal-close-btn--inline" id="bag-drawer-close" aria-label="Close shopping bag">&times;</button>
+      </div>
+
+      <div class="shipping-meter" id="shipping-meter">
+        <p class="shipping-meter__text" id="shipping-meter-text"></p>
+        <div class="shipping-meter__track">
+          <div class="shipping-meter__fill" id="shipping-meter-fill"></div>
+        </div>
+      </div>
+
+      <div class="bag-items" id="bag-items"></div>
+
+      <div class="bag-footer" id="bag-footer">
+        <form class="promo-form" id="promo-form">
+          <label for="promo-input" class="sr-only">Promo code</label>
+          <input type="text" id="promo-input" placeholder="PROMO CODE (TRY NGAO10)">
+          <button type="submit" class="btn btn--outline">APPLY</button>
+        </form>
+        <p class="promo-status" id="promo-status" hidden></p>
+
+        <div class="bag-totals">
+          <div class="bag-totals__row">
+            <span>SUBTOTAL</span>
+            <span id="bag-subtotal">S$0</span>
+          </div>
+          <div class="bag-totals__row" id="bag-discount-row" hidden>
+            <span>PROMO (NGAO10 -10%)</span>
+            <span id="bag-discount">-S$0</span>
+          </div>
+          <div class="bag-totals__row">
+            <span>EXPRESS SHIPPING</span>
+            <span id="bag-shipping">FREE</span>
+          </div>
+          <div class="bag-totals__row bag-totals__row--total">
+            <span>TOTAL</span>
+            <span id="bag-total">S$0</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn--primary btn--full" id="proceed-checkout-btn">PROCEED TO CHECKOUT</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DRAWER 2: Wishlist Slide-Out Drawer -->
+  <dialog id="wishlist-drawer" class="side-drawer side-drawer--right" closedby="any" aria-labelledby="wishlist-drawer-title">
+    <div class="side-drawer__sheet">
+      <div class="side-drawer__header">
+        <h1 class="side-drawer__title" id="wishlist-drawer-title">SAVED WISHLIST</h1>
+        <button type="button" class="modal-close-btn modal-close-btn--inline" id="wishlist-drawer-close" aria-label="Close wishlist">&times;</button>
+      </div>
+      <div class="bag-items" id="wishlist-items"></div>
+    </div>
+  </dialog>
+
+  <!-- DRAWER 3: Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" class="side-drawer side-drawer--left" closedby="any" aria-labelledby="mobile-nav-title">
+    <div class="side-drawer__sheet">
+      <div class="side-drawer__header">
+        <h1 class="side-drawer__title" id="mobile-nav-title">NGAO'S SHOE STORE</h1>
+        <button type="button" class="modal-close-btn modal-close-btn--inline" id="mobile-nav-close" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+        <button type="button" data-mobile-cat="all">NEW IN: WOMEN'S SHOES</button>
+        <a href="#launches" class="mobile-nav-anchor">NGAO'S LAUNCHES</a>
+        <button type="button" data-mobile-cat="heels">HEELS &amp; PUMPS</button>
+        <button type="button" data-mobile-cat="boots">ANKLE BOOTS</button>
+        <button type="button" data-mobile-cat="flats">FLATS &amp; LOAFERS</button>
+        <button type="button" data-mobile-cat="sneakers">LUXURY SNEAKERS</button>
+        <a href="#brands" class="mobile-nav-anchor">DESIGNERS DIRECTORY</a>
+        <button type="button" data-mobile-cat="sale" class="is-sale">ARCHIVE SALE</button>
+      </nav>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
