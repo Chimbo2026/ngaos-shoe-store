@@ -4,27 +4,27 @@
    ========================================================================== */
 
 :root {
-  --bg-canvas: #faf6f0;
-  --bg-studio: #f2ebe1;
-  --bg-subtle: #f3ece2;
+  --bg-canvas: #f6efe4;
+  --bg-studio: #ece1d1;
+  --bg-subtle: #eee4d6;
   --bg-obsidian: #1d1410;
-  --bg-obsidian-card: #271c17;
+  --bg-obsidian-card: #281c16;
 
-  --ink-primary: #231a14;
-  --ink-secondary: #5c4d43;
-  --ink-muted: #7c6c61;
-  --ink-inverse: #faf6f0;
-  --ink-inverse-muted: #c8b9ac;
+  --ink-primary: #231812;
+  --ink-secondary: #59463b;
+  --ink-muted: #7a6659;
+  --ink-inverse: #f6efe4;
+  --ink-inverse-muted: #cbb9a8;
 
-  --border-hairline: #e4d9cc;
-  --border-strong: #231a14;
-  --border-dark: #3b2c25;
+  --border-hairline: #dfd1be;
+  --border-strong: #231812;
+  --border-dark: #3d2c23;
 
-  --accent-primary: #6e1e2b;
-  --accent-primary-hover: #561621;
-  --accent-gold: #b5925b;
-  --accent-sale: #a84a32;
-  --accent-live: #c9a66b;
+  --accent-primary: #7a1f2e;
+  --accent-primary-hover: #5e1622;
+  --accent-gold: #c49a52;
+  --accent-sale: #b84a32;
+  --accent-live: #d4ab63;
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
@@ -141,9 +141,9 @@ ul {
 }
 
 .btn--light {
-  background: var(--bg-canvas);
-  color: var(--ink-primary);
-  border-color: var(--bg-canvas);
+  background: var(--accent-primary);
+  color: var(--ink-inverse);
+  border-color: var(--accent-primary);
 }
 
 .btn--light:hover {
@@ -270,7 +270,7 @@ ul {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 246, 240, 0.95);
+  background: rgba(246, 239, 228, 0.96);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-hairline);
 }
